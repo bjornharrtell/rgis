@@ -30,7 +30,7 @@ gpui = { package = "gpui-kit", version = "=0.9.1" }
 # Native file dialogs, background loading and blocking GPU setup. The browser
 # build has none of these.
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
-pollster    = "0.4"
+pollster    = "1"
 rfd         = { workspace = true }
 poll-promise = { workspace = true }
 

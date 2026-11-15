@@ -25,4 +25,4 @@ serde_json        = { workspace = true }
 wgpu = { workspace = true, features = ["webgl"] }
 
 [dev-dependencies]
-pollster = "0.4"
+pollster = "1"
