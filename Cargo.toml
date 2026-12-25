@@ -34,11 +34,11 @@ async-channel = "2"
 
 # Geo / data
 geo-types   = { version = "0.7", features = ["serde"] }
-geo         = "0.33"
+geo         = "0.34"
 geozero     = { version = "0.15", features = ["with-geo"] }
 geojson     = "1"
 shapefile   = "0.9"
-flatgeobuf  = { version = "6", default-features = false }
+flatgeobuf  = { version = "7", default-features = false }
 proj4rs     = { version = "0.3", features = ["crs-definitions", "geo-types"] }
 
 # Serialisation
@@ -54,11 +54,11 @@ lru         = "0.19"
 directories = "6"
 
 # UI / rendering
-wgpu        = "=30.0.1"
-rearcut     = "1.0.0"
+wgpu        = "31"
+rearcut     = "1.0.2"
 tiny-skia   = { version = "0.12", default-features = false, features = ["std"] }
 bytemuck    = { version = "1.25.2", features = ["derive"] }
-ehttp       = "0.7.1"
+ehttp       = "0.8"
 rfd         = "0.18"
 poll-promise = "0.3"
 rustc-hash  = "2"

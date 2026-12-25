@@ -209,6 +209,7 @@ impl MapTarget {
             format: MAP_FORMAT,
             usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::COPY_SRC,
             view_formats: &[],
+            texture_binding_view_dimension: None,
         });
         let color_view = color.create_view(&Default::default());
         let msaa_view = (rgis_render::MSAA_SAMPLES > 1).then(|| {
@@ -222,6 +223,7 @@ impl MapTarget {
                     format: MAP_FORMAT,
                     usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
                     view_formats: &[],
+                    texture_binding_view_dimension: None,
                 })
                 .create_view(&Default::default())
         });
@@ -896,7 +898,7 @@ pub fn run() {
                 cx,
                 |_, cx| cx.new(RgisWebApp::new),
             )
-            .expect("failed to open rgis browser window");
+            .detach_and_log_err(cx);
             cx.activate(true);
         });
     APPLICATION.with(|slot| *slot.borrow_mut() = Some(application));

@@ -204,6 +204,7 @@ impl MapTarget {
             format: MAP_FORMAT,
             usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::COPY_SRC,
             view_formats: &[],
+            texture_binding_view_dimension: None,
         });
         let color_view = color.create_view(&Default::default());
         let msaa_view = (rgis_render::MSAA_SAMPLES > 1).then(|| {
@@ -217,6 +218,7 @@ impl MapTarget {
                     format: MAP_FORMAT,
                     usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
                     view_formats: &[],
+                    texture_binding_view_dimension: None,
                 })
                 .create_view(&Default::default())
         });
@@ -1265,7 +1267,7 @@ pub fn run(startup_paths: Vec<std::path::PathBuf>) {
                 cx,
                 move |_, cx| cx.new(|_| RgisNativeApp::new(&startup_paths)),
             )
-            .expect("failed to open rgis window");
+            .detach_and_log_err(cx);
             cx.activate(true);
         });
 }

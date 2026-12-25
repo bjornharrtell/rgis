@@ -240,6 +240,7 @@ fn render_offscreen(
         format: TARGET_FORMAT,
         usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
         view_formats: &[],
+        texture_binding_view_dimension: None,
     });
     let resolve_texture = device.create_texture(&wgpu::TextureDescriptor {
         label: Some("parity-resolve-color"),
@@ -254,6 +255,7 @@ fn render_offscreen(
         format: TARGET_FORMAT,
         usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::COPY_SRC,
         view_formats: &[],
+        texture_binding_view_dimension: None,
     });
     let msaa_view = msaa_texture.create_view(&wgpu::TextureViewDescriptor::default());
     let resolve_view = resolve_texture.create_view(&wgpu::TextureViewDescriptor::default());

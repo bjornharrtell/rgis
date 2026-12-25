@@ -25,7 +25,9 @@ wgpu        = { workspace = true }
 image       = { workspace = true }
 lru         = { workspace = true }
 
-gpui = { package = "gpui-kit", version = "=0.9.1" }
+# Skip default `web-threads`: rgis-web deploys to GitHub Pages without
+# COOP/COEP headers and runs WebPlatform single-threaded.
+gpui = { package = "gpui-kit", version = "1.1.0", default-features = false, features = ["gpui-pre", "component", "assets", "x11"] }
 
 # Native file dialogs, background loading and blocking GPU setup. The browser
 # build has none of these.
